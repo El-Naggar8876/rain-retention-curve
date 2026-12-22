@@ -1,0 +1,59 @@
+{
+ "grid": [
+  {
+   "variant": "sensor",
+   "L": 90,
+   "H": 32,
+   "fold": 0,
+   "seed": 1,
+   "epochs": 29,
+   "val_rmse": 6.93,
+   "test_rmse": 7.648,
+   "minutes": 3.3
+  },
+  {
+   "variant": "sensor",
+   "L": 180,
+   "H": 64,
+   "fold": 0,
+   "seed": 1,
+   "epochs": 21,
+   "val_rmse": 7.277,
+   "test_rmse": 7.879,
+   "minutes": 11.3
+  },
+  {
+   "variant": "sensor",
+   "L": 90,
+   "H": 64,
+   "fold": 0,
+   "seed": 1,
+   "epochs": 23,
+   "val_rmse": 7.071,
+   "test_rmse": 7.924,
+   "minutes": 5.6
+  },
+  {
+   "variant": "sensor",
+   "L": 180,
+   "H": 32,
+   "fold": 0,
+   "seed": 1,
+   "epochs": 23,
+   "val_rmse": 7.145,
+   "test_rmse": 8.04,
+   "minutes": 5.1
+  }
+ ],
+ "chosen": {
+  "variant": "sensor",
+  "L": 90,
+  "H": 32,
+  "fold": 0,
+  "seed": 1,
+  "epochs": 29,
+  "val_rmse": 6.93,
+  "test_rmse": 7.648,
+  "minutes": 3.3
+ }
+}

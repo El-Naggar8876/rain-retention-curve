@@ -1,0 +1,82 @@
+{
+ "all stations | glob": {
+  "events": 72254,
+  "stations": 255,
+  "chosen": [
+   175,
+   175,
+   175,
+   175,
+   175
+  ],
+  "r2": 0.7277,
+  "rmse": 8.758,
+  "r2_range_lt75": -0.5218,
+  "r2_ARM": 0.0739
+ },
+ "all stations | range": {
+  "events": 72254,
+  "stations": 255,
+  "chosen": [
+   1.0,
+   1.0,
+   0.75,
+   0.75,
+   0.75
+  ],
+  "r2": 0.7642,
+  "rmse": 8.15,
+  "r2_range_lt75": 0.4975,
+  "r2_ARM": 0.6139
+ },
+ "stations with soil texture | glob": {
+  "events": 41606,
+  "stations": 170,
+  "chosen": [
+   175,
+   175,
+   175,
+   125,
+   125
+  ],
+  "r2": 0.7019,
+  "rmse": 8.18,
+  "r2_range_lt75": -0.7234,
+  "r2_ARM": 0.2223
+ },
+ "stations with soil texture | texture": {
+  "events": 41606,
+  "stations": 170,
+  "chosen": [
+   1.5,
+   1.5,
+   1.5,
+   1.0,
+   1.0
+  ],
+  "r2": 0.7074,
+  "rmse": 8.103,
+  "r2_range_lt75": -0.3496,
+  "r2_ARM": 0.1557
+ },
+ "stations with soil texture | range": {
+  "events": 41606,
+  "stations": 170,
+  "chosen": [
+   1.0,
+   1.0,
+   1.0,
+   0.75,
+   1.0
+  ],
+  "r2": 0.7451,
+  "rmse": 7.564,
+  "r2_range_lt75": 0.3313,
+  "r2_ARM": 0.6445
+ },
+ "spearman range ~ awc": [
+  0.036,
+  0.638
+ ],
+ "awc_mm_per_m median": 131.1
+}

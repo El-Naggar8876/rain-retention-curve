@@ -1,0 +1,459 @@
+{
+ "fixed_share": 0.392,
+ "lysimeter_years": 54,
+ "irrigated_lysimeter_years": 52,
+ "all events": {
+  "n": 1669,
+  "W_mean": 26.5,
+  "kept_obs": 0.382,
+  "kept_curve": 0.443,
+  "curve100": {
+   "r2": 0.711,
+   "rmse": 9.46,
+   "bias": 1.61
+  },
+  "curve50": {
+   "r2": 0.693,
+   "rmse": 9.76,
+   "bias": 1.17
+  },
+  "rule": {
+   "r2": 0.518,
+   "rmse": 12.22,
+   "bias": 4.29
+  },
+  "bucket": {
+   "r2": -0.101,
+   "rmse": 18.47,
+   "bias": 11.13
+  },
+  "fixed": {
+   "r2": 0.561,
+   "rmse": 11.66,
+   "bias": 0.28
+  },
+  "curve100_Dmax": {
+   "r2": 0.704,
+   "rmse": 9.57,
+   "bias": 2.68
+  }
+ },
+ "April to October": {
+  "n": 1224,
+  "W_mean": 32.5,
+  "kept_obs": 0.36,
+  "kept_curve": 0.426,
+  "curve100": {
+   "r2": 0.693,
+   "rmse": 10.89,
+   "bias": 2.14
+  },
+  "curve50": {
+   "r2": 0.675,
+   "rmse": 11.21,
+   "bias": 1.58
+  },
+  "rule": {
+   "r2": 0.494,
+   "rmse": 13.99,
+   "bias": 5.26
+  },
+  "bucket": {
+   "r2": -0.173,
+   "rmse": 21.29,
+   "bias": 13.85
+  },
+  "fixed": {
+   "r2": 0.546,
+   "rmse": 13.25,
+   "bias": 1.05
+  },
+  "curve100_Dmax": {
+   "r2": 0.684,
+   "rmse": 11.05,
+   "bias": 3.5
+  }
+ },
+ "events with irrigation": {
+  "n": 653,
+  "W_mean": 44.7,
+  "kept_obs": 0.291,
+  "kept_curve": 0.431,
+  "curve100": {
+   "r2": 0.395,
+   "rmse": 12.71,
+   "bias": 6.24
+  },
+  "curve50": {
+   "r2": 0.421,
+   "rmse": 12.44,
+   "bias": 5.4
+  },
+  "rule": {
+   "r2": 0.068,
+   "rmse": 15.78,
+   "bias": 8.82
+  },
+  "bucket": {
+   "r2": -1.839,
+   "rmse": 27.54,
+   "bias": 20.56
+  },
+  "fixed": {
+   "r2": 0.374,
+   "rmse": 12.93,
+   "bias": 4.53
+  },
+  "curve100_Dmax": {
+   "r2": 0.315,
+   "rmse": 13.53,
+   "bias": 8.35
+  }
+ },
+ "irrigation only": {
+  "n": 333,
+  "W_mean": 30.7,
+  "kept_obs": 0.25,
+  "kept_curve": 0.485,
+  "curve100": {
+   "r2": -0.269,
+   "rmse": 10.6,
+   "bias": 7.23
+  },
+  "curve50": {
+   "r2": -0.152,
+   "rmse": 10.09,
+   "bias": 6.72
+  },
+  "rule": {
+   "r2": -0.942,
+   "rmse": 13.11,
+   "bias": 9.89
+  },
+  "bucket": {
+   "r2": -4.968,
+   "rmse": 22.98,
+   "bias": 18.78
+  },
+  "fixed": {
+   "r2": 0.051,
+   "rmse": 9.16,
+   "bias": 4.38
+  },
+  "curve100_Dmax": {
+   "r2": -0.578,
+   "rmse": 11.82,
+   "bias": 8.47
+  }
+ },
+ "rain and irrigation": {
+  "n": 320,
+  "W_mean": 59.2,
+  "kept_obs": 0.313,
+  "kept_curve": 0.401,
+  "curve100": {
+   "r2": 0.458,
+   "rmse": 14.59,
+   "bias": 5.2
+  },
+  "curve50": {
+   "r2": 0.466,
+   "rmse": 14.49,
+   "bias": 4.03
+  },
+  "rule": {
+   "r2": 0.162,
+   "rmse": 18.15,
+   "bias": 7.71
+  },
+  "bucket": {
+   "r2": -1.542,
+   "rmse": 31.6,
+   "bias": 22.41
+  },
+  "fixed": {
+   "r2": 0.354,
+   "rmse": 15.93,
+   "bias": 4.68
+  },
+  "curve100_Dmax": {
+   "r2": 0.419,
+   "rmse": 15.1,
+   "bias": 8.23
+  }
+ },
+ "rain only": {
+  "n": 1016,
+  "W_mean": 14.8,
+  "kept_obs": 0.558,
+  "kept_curve": 0.466,
+  "curve100": {
+   "r2": 0.868,
+   "rmse": 6.57,
+   "bias": -1.36
+  },
+  "curve50": {
+   "r2": 0.827,
+   "rmse": 7.54,
+   "bias": -1.55
+  },
+  "rule": {
+   "r2": 0.74,
+   "rmse": 9.23,
+   "bias": 1.37
+  },
+  "bucket": {
+   "r2": 0.779,
+   "rmse": 8.52,
+   "bias": 5.07
+  },
+  "fixed": {
+   "r2": 0.647,
+   "rmse": 10.77,
+   "bias": -2.45
+  },
+  "curve100_Dmax": {
+   "r2": 0.9,
+   "rmse": 5.73,
+   "bias": -0.97
+  }
+ },
+ "rain only, irrigated lysimeter-years": {
+  "n": 964,
+  "W_mean": 14.7,
+  "kept_obs": 0.556,
+  "kept_curve": 0.467,
+  "curve100": {
+   "r2": 0.868,
+   "rmse": 6.64,
+   "bias": -1.31
+  },
+  "curve50": {
+   "r2": 0.825,
+   "rmse": 7.65,
+   "bias": -1.52
+  },
+  "rule": {
+   "r2": 0.737,
+   "rmse": 9.38,
+   "bias": 1.29
+  },
+  "bucket": {
+   "r2": 0.785,
+   "rmse": 8.49,
+   "bias": 5.01
+  },
+  "fixed": {
+   "r2": 0.647,
+   "rmse": 10.87,
+   "bias": -2.4
+  },
+  "curve100_Dmax": {
+   "r2": 0.901,
+   "rmse": 5.77,
+   "bias": -0.91
+  }
+ },
+ "input of 10 mm or more": {
+  "n": 1060,
+  "W_mean": 39.4,
+  "kept_obs": 0.393,
+  "kept_curve": 0.458,
+  "curve100": {
+   "r2": 0.654,
+   "rmse": 11.85,
+   "bias": 2.57
+  },
+  "curve50": {
+   "r2": 0.633,
+   "rmse": 12.22,
+   "bias": 1.84
+  },
+  "rule": {
+   "r2": 0.437,
+   "rmse": 15.13,
+   "bias": 5.25
+  },
+  "bucket": {
+   "r2": -0.3,
+   "rmse": 22.99,
+   "bias": 15.77
+  },
+  "fixed": {
+   "r2": 0.477,
+   "rmse": 14.58,
+   "bias": -0.04
+  },
+  "curve100_Dmax": {
+   "r2": 0.646,
+   "rmse": 11.99,
+   "bias": 4.23
+  }
+ },
+ "fao25_form": {
+  "all events": {
+   "n": 1669,
+   "share_obs": 1.0,
+   "share_curve": 0.942,
+   "rmse": 6.35
+  },
+  "April to October": {
+   "n": 1224,
+   "share_obs": 1.0,
+   "share_curve": 0.941,
+   "rmse": 7.32
+  },
+  "events with irrigation": {
+   "n": 653,
+   "share_obs": 1.0,
+   "share_curve": 0.941,
+   "rmse": 7.87
+  },
+  "irrigation only": {
+   "n": 333,
+   "share_obs": 1.0,
+   "share_curve": 0.972,
+   "rmse": 3.08
+  },
+  "rain and irrigation": {
+   "n": 320,
+   "share_obs": 1.0,
+   "share_curve": 0.925,
+   "rmse": 10.79
+  },
+  "rain only": {
+   "n": 1016,
+   "share_obs": 1.0,
+   "share_curve": 0.942,
+   "rmse": 5.14
+  },
+  "rain only, irrigated lysimeter-years": {
+   "n": 964,
+   "share_obs": 1.0,
+   "share_curve": 0.939,
+   "rmse": 5.27
+  },
+  "input of 10 mm or more": {
+   "n": 1060,
+   "share_obs": 1.0,
+   "share_curve": 0.938,
+   "rmse": 7.97
+  }
+ },
+ "ET_ratio": {
+  "all events": 0.95,
+  "April to October": 0.96,
+  "events with irrigation": 1.17,
+  "irrigation only": 1.25,
+  "rain and irrigation": 1.13,
+  "rain only": 0.65,
+  "rain only, irrigated lysimeter-years": 0.66,
+  "input of 10 mm or more": 1.05
+ },
+ "closure_mm": {
+  "mean": -0.65,
+  "p5": -2.13
+ },
+ "by_crop": {
+  "alfalfa": {
+   "n": 283,
+   "kept_obs": 0.371,
+   "curve100": {
+    "r2": 0.606,
+    "rmse": 13.78,
+    "bias": 4.26
+   },
+   "fixed": {
+    "r2": 0.544,
+    "rmse": 14.82,
+    "bias": 0.81
+   }
+  },
+  "maize": {
+   "n": 540,
+   "kept_obs": 0.354,
+   "curve100": {
+    "r2": 0.705,
+    "rmse": 9.67,
+    "bias": 1.73
+   },
+   "fixed": {
+    "r2": 0.546,
+    "rmse": 11.99,
+    "bias": 0.95
+   }
+  },
+  "soybean": {
+   "n": 369,
+   "kept_obs": 0.413,
+   "curve100": {
+    "r2": 0.78,
+    "rmse": 8.69,
+    "bias": 1.31
+   },
+   "fixed": {
+    "r2": 0.604,
+    "rmse": 11.67,
+    "bias": -0.57
+   }
+  },
+  "sunflower": {
+   "n": 129,
+   "kept_obs": 0.274,
+   "curve100": {
+    "r2": 0.75,
+    "rmse": 5.7,
+    "bias": 0.56
+   },
+   "fixed": {
+    "r2": 0.073,
+    "rmse": 10.99,
+    "bias": 3.12
+   }
+  },
+  "wheat": {
+   "n": 348,
+   "kept_obs": 0.462,
+   "curve100": {
+    "r2": 0.775,
+    "rmse": 6.14,
+    "bias": -0.02
+   },
+   "fixed": {
+    "r2": 0.635,
+    "rmse": 7.83,
+    "bias": -1.34
+   }
+  }
+ },
+ "irrigation_by_deficit_quarter": {
+  "wettest": {
+   "n": 164,
+   "D": 16.0,
+   "W": 41.7,
+   "kept_obs": 0.198,
+   "kept_curve": 0.233
+  },
+  "q2": {
+   "n": 163,
+   "D": 44.5,
+   "W": 43.1,
+   "kept_obs": 0.295,
+   "kept_curve": 0.429
+  },
+  "q3": {
+   "n": 163,
+   "D": 73.6,
+   "W": 45.7,
+   "kept_obs": 0.328,
+   "kept_curve": 0.502
+  },
+  "driest": {
+   "n": 163,
+   "D": 132.2,
+   "W": 48.1,
+   "kept_obs": 0.333,
+   "kept_curve": 0.538
+  }
+ }
+}

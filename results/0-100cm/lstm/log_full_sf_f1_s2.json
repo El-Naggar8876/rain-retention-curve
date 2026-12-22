@@ -1,0 +1,1 @@
+[{"variant": "sf", "L": 180, "H": 64, "fold": 1, "seed": 2, "epochs": 21, "val_rmse": 9.594, "test_rmse": 7.852, "minutes": 11.3}]

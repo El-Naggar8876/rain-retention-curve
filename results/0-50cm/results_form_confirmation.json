@@ -1,0 +1,355 @@
+{
+ "measured deficit": {
+  "nested": {
+   "n": 97700,
+   "r2": 0.744778,
+   "rmse": 6.142126,
+   "bias": 0.118218
+  },
+  "nested_P10": {
+   "n": 53300,
+   "r2": 0.661128,
+   "rmse": 8.211303,
+   "bias": 0.260095
+  },
+  "chosen": [
+   {
+    "fold": 0,
+    "chosen": "n, k*ET and room scale s (3)",
+    "params": [
+     1.865,
+     0.588,
+     0.746
+    ]
+   },
+   {
+    "fold": 1,
+    "chosen": "n, k*ET and room scale s (3)",
+    "params": [
+     2.008,
+     0.584,
+     0.739
+    ]
+   },
+   {
+    "fold": 2,
+    "chosen": "n, k*ET and room scale s (3)",
+    "params": [
+     1.872,
+     0.573,
+     0.746
+    ]
+   },
+   {
+    "fold": 3,
+    "chosen": "n and loss k*ET (2)",
+    "params": [
+     1.291,
+     0.535
+    ]
+   },
+   {
+    "fold": 4,
+    "chosen": "n, k*ET and room scale s (3)",
+    "params": [
+     1.836,
+     0.576,
+     0.757
+    ]
+   }
+  ],
+  "inner_rmse": [
+   {
+    "rule (no fitted number)": 7.2376,
+    "CN classic Ia=0.2S, S=D": 7.0602,
+    "CN Ia=0.05S, S=D": 6.7528,
+    "CN Ia=lambda*S (1 number)": 6.6287,
+    "n=1, constant loss a mm (1)": 6.478,
+    "n=1, loss k*ET (1)": 6.3499,
+    "shape n only (1)": 7.1426,
+    "n and constant loss a (2)": 6.4283,
+    "n and loss k*ET (2)": 6.2406,
+    "n, k*ET and room scale s (3)": 6.1707,
+    "bucket with loss k*ET (1)": 7.8346
+   },
+   {
+    "rule (no fitted number)": 7.2205,
+    "CN classic Ia=0.2S, S=D": 7.1429,
+    "CN Ia=0.05S, S=D": 6.7521,
+    "CN Ia=lambda*S (1 number)": 6.6565,
+    "n=1, constant loss a mm (1)": 6.4799,
+    "n=1, loss k*ET (1)": 6.3597,
+    "shape n only (1)": 7.1678,
+    "n and constant loss a (2)": 6.4147,
+    "n and loss k*ET (2)": 6.2207,
+    "n, k*ET and room scale s (3)": 6.1454,
+    "bucket with loss k*ET (1)": 7.7785
+   },
+   {
+    "rule (no fitted number)": 7.2387,
+    "CN classic Ia=0.2S, S=D": 7.095,
+    "CN Ia=0.05S, S=D": 6.7496,
+    "CN Ia=lambda*S (1 number)": 6.6353,
+    "n=1, constant loss a mm (1)": 6.4672,
+    "n=1, loss k*ET (1)": 6.3595,
+    "shape n only (1)": 7.1527,
+    "n and constant loss a (2)": 6.4122,
+    "n and loss k*ET (2)": 6.2452,
+    "n, k*ET and room scale s (3)": 6.1804,
+    "bucket with loss k*ET (1)": 7.8656
+   },
+   {
+    "rule (no fitted number)": 7.0144,
+    "CN classic Ia=0.2S, S=D": 6.9218,
+    "CN Ia=0.05S, S=D": 6.5522,
+    "CN Ia=lambda*S (1 number)": 6.4513,
+    "n=1, constant loss a mm (1)": 6.2751,
+    "n=1, loss k*ET (1)": 6.156,
+    "shape n only (1)": 6.9607,
+    "n and constant loss a (2)": 6.1845,
+    "n and loss k*ET (2)": 5.9836,
+    "n, k*ET and room scale s (3)": 5.9257,
+    "bucket with loss k*ET (1)": 7.4778
+   },
+   {
+    "rule (no fitted number)": 7.261,
+    "CN classic Ia=0.2S, S=D": 7.0901,
+    "CN Ia=0.05S, S=D": 6.7657,
+    "CN Ia=lambda*S (1 number)": 6.6464,
+    "n=1, constant loss a mm (1)": 6.4987,
+    "n=1, loss k*ET (1)": 6.3736,
+    "shape n only (1)": 7.1872,
+    "n and constant loss a (2)": 6.4569,
+    "n and loss k*ET (2)": 6.2643,
+    "n, k*ET and room scale s (3)": 6.2016,
+    "bucket with loss k*ET (1)": 7.8432
+   }
+  ],
+  "uscrn": {
+   "chosen": "n and loss k*ET (2)",
+   "params": [
+    1.327,
+    0.581
+   ],
+   "inner_rmse": {
+    "rule (no fitted number)": 7.567,
+    "CN classic Ia=0.2S, S=D": 7.4767,
+    "CN Ia=0.05S, S=D": 7.012,
+    "CN Ia=lambda*S (1 number)": 6.9046,
+    "n=1, constant loss a mm (1)": 6.7381,
+    "n=1, loss k*ET (1)": 6.5853,
+    "shape n only (1)": 7.5413,
+    "n and constant loss a (2)": 6.6475,
+    "n and loss k*ET (2)": 6.3785,
+    "n, k*ET and room scale s (3)": 6.3555,
+    "bucket with loss k*ET (1)": 8.0203
+   },
+   "other_networks": {
+    "n": 64486,
+    "r2": 0.713438,
+    "rmse": 6.117992,
+    "bias": 0.100406
+   }
+  }
+ },
+ "water-balance deficit": {
+  "nested": {
+   "n": 97700,
+   "r2": 0.678525,
+   "rmse": 6.893398,
+   "bias": -0.024131
+  },
+  "nested_P10": {
+   "n": 53300,
+   "r2": 0.570598,
+   "rmse": 9.243281,
+   "bias": -0.002938
+  },
+  "chosen": [
+   {
+    "fold": 0,
+    "chosen": "n and loss k*ET (2)",
+    "params": [
+     1.219,
+     0.574
+    ]
+   },
+   {
+    "fold": 1,
+    "chosen": "n and loss k*ET (2)",
+    "params": [
+     1.273,
+     0.575
+    ]
+   },
+   {
+    "fold": 2,
+    "chosen": "n=1, loss k*ET (1)",
+    "params": [
+     0.492
+    ]
+   },
+   {
+    "fold": 3,
+    "chosen": "n and loss k*ET (2)",
+    "params": [
+     1.213,
+     0.565
+    ]
+   },
+   {
+    "fold": 4,
+    "chosen": "n and loss k*ET (2)",
+    "params": [
+     1.263,
+     0.567
+    ]
+   }
+  ],
+  "inner_rmse": [
+   {
+    "rule (no fitted number)": 8.0707,
+    "CN classic Ia=0.2S, S=D": 7.6704,
+    "CN Ia=0.05S, S=D": 7.4696,
+    "CN Ia=lambda*S (1 number)": 7.3041,
+    "n=1, constant loss a mm (1)": 7.1717,
+    "n=1, loss k*ET (1)": 7.0041,
+    "shape n only (1)": 7.8974,
+    "n and constant loss a (2)": 7.1475,
+    "n and loss k*ET (2)": 6.9196,
+    "n, k*ET and room scale s (3)": 6.9263,
+    "bucket with loss k*ET (1)": 8.2857
+   },
+   {
+    "rule (no fitted number)": 8.0162,
+    "CN classic Ia=0.2S, S=D": 7.6737,
+    "CN Ia=0.05S, S=D": 7.4187,
+    "CN Ia=lambda*S (1 number)": 7.2645,
+    "n=1, constant loss a mm (1)": 7.1299,
+    "n=1, loss k*ET (1)": 6.9644,
+    "shape n only (1)": 7.8951,
+    "n and constant loss a (2)": 7.1064,
+    "n and loss k*ET (2)": 6.8646,
+    "n, k*ET and room scale s (3)": 6.8695,
+    "bucket with loss k*ET (1)": 8.1347
+   },
+   {
+    "rule (no fitted number)": 7.9704,
+    "CN classic Ia=0.2S, S=D": 7.6115,
+    "CN Ia=0.05S, S=D": 7.2788,
+    "CN Ia=lambda*S (1 number)": 7.1139,
+    "n=1, constant loss a mm (1)": 6.9636,
+    "n=1, loss k*ET (1)": 6.7907,
+    "shape n only (1)": 7.7457,
+    "n and constant loss a (2)": 6.9614,
+    "n and loss k*ET (2)": 6.7437,
+    "n, k*ET and room scale s (3)": 6.7435,
+    "bucket with loss k*ET (1)": 8.3609
+   },
+   {
+    "rule (no fitted number)": 8.0273,
+    "CN classic Ia=0.2S, S=D": 7.638,
+    "CN Ia=0.05S, S=D": 7.4224,
+    "CN Ia=lambda*S (1 number)": 7.2583,
+    "n=1, constant loss a mm (1)": 7.1227,
+    "n=1, loss k*ET (1)": 6.9516,
+    "shape n only (1)": 7.8541,
+    "n and constant loss a (2)": 7.1113,
+    "n and loss k*ET (2)": 6.878,
+    "n, k*ET and room scale s (3)": 6.8801,
+    "bucket with loss k*ET (1)": 8.2822
+   },
+   {
+    "rule (no fitted number)": 7.979,
+    "CN classic Ia=0.2S, S=D": 7.6239,
+    "CN Ia=0.05S, S=D": 7.3735,
+    "CN Ia=lambda*S (1 number)": 7.2186,
+    "n=1, constant loss a mm (1)": 7.0873,
+    "n=1, loss k*ET (1)": 6.9309,
+    "shape n only (1)": 7.8472,
+    "n and constant loss a (2)": 7.047,
+    "n and loss k*ET (2)": 6.817,
+    "n, k*ET and room scale s (3)": 6.8257,
+    "bucket with loss k*ET (1)": 8.1191
+   }
+  ],
+  "uscrn": {
+   "chosen": "n and loss k*ET (2)",
+   "params": [
+    1.522,
+    0.623
+   ],
+   "inner_rmse": {
+    "rule (no fitted number)": 8.4288,
+    "CN classic Ia=0.2S, S=D": 8.0531,
+    "CN Ia=0.05S, S=D": 7.9067,
+    "CN Ia=lambda*S (1 number)": 7.7417,
+    "n=1, constant loss a mm (1)": 7.6474,
+    "n=1, loss k*ET (1)": 7.5027,
+    "shape n only (1)": 8.4228,
+    "n and constant loss a (2)": 7.4321,
+    "n and loss k*ET (2)": 7.1309,
+    "n, k*ET and room scale s (3)": 7.1454,
+    "bucket with loss k*ET (1)": 8.1449
+   },
+   "other_networks": {
+    "n": 64486,
+    "r2": 0.645865,
+    "rmse": 6.801181,
+    "bias": 0.475475
+   }
+  }
+ },
+ "monthly_fao25": {
+  "nested": {
+   "n": 20875,
+   "r2": 0.931213,
+   "rmse": 10.126273,
+   "bias": 2.051915
+  },
+  "A": {
+   "n": 20875,
+   "r2": 0.931213,
+   "rmse": 10.126273,
+   "bias": 2.051915
+  },
+  "B": {
+   "n": 20875,
+   "r2": 0.749533,
+   "rmse": 19.322907,
+   "bias": -12.39562
+  },
+  "chosen": [
+   {
+    "fold": 0,
+    "chosen": "storage gain + ET0",
+    "rmse_A": 10.392,
+    "rmse_B": 19.167
+   },
+   {
+    "fold": 1,
+    "chosen": "storage gain + ET0",
+    "rmse_A": 10.142,
+    "rmse_B": 19.633
+   },
+   {
+    "fold": 2,
+    "chosen": "storage gain + ET0",
+    "rmse_A": 10.36,
+    "rmse_B": 19.357
+   },
+   {
+    "fold": 3,
+    "chosen": "storage gain + ET0",
+    "rmse_A": 9.549,
+    "rmse_B": 19.228
+   },
+   {
+    "fold": 4,
+    "chosen": "storage gain + ET0",
+    "rmse_A": 10.162,
+    "rmse_B": 19.227
+   }
+  ]
+ }
+}

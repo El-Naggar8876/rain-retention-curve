@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these tables or this code, please cite the manuscript and this repository."
+title: "Rain retention in the root zone: event tables and code"
+type: dataset
+authors:
+  - family-names: "El-Naggar"
+    given-names: "Ahmed G."
+    affiliation: "IHE Delft Institute for Water Education, Delft, the Netherlands"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/El-Naggar8876/rain-retention-curve"
+keywords:
+  - effective rainfall
+  - soil moisture
+  - root zone
+  - retention curve
+  - irrigation

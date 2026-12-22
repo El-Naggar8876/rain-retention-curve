@@ -1,0 +1,1 @@
+[{"variant": "sensor", "L": 90, "H": 32, "fold": 0, "seed": 2, "epochs": 25, "val_rmse": 7.298, "test_rmse": 7.654, "minutes": 2.1}, {"variant": "sensor", "L": 90, "H": 32, "fold": 0, "seed": 3, "epochs": 22, "val_rmse": 7.292, "test_rmse": 7.899, "minutes": 1.7}]

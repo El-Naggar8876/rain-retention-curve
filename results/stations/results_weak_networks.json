@@ -1,0 +1,293 @@
+{
+ "stations": 255,
+ "with_soil": 170,
+ "weak_curve": 25,
+ "weak_sf": 39,
+ "spearman": {
+  "r2_curve ~ no_response": [
+   -0.3,
+   0.0
+  ],
+  "r2_curve ~ range": [
+   0.337,
+   0.0
+  ],
+  "r2_curve ~ kept": [
+   0.44,
+   0.0
+  ],
+  "r2_curve ~ clay": [
+   0.097,
+   0.207
+  ],
+  "r2_curve ~ sd_R": [
+   0.569,
+   0.0
+  ],
+  "r2_curve ~ AI": [
+   0.371,
+   0.0
+  ],
+  "r2_sf ~ no_response": [
+   -0.182,
+   0.004
+  ],
+  "r2_sf ~ range": [
+   0.329,
+   0.0
+  ],
+  "r2_sf ~ kept": [
+   0.489,
+   0.0
+  ],
+  "r2_sf ~ clay": [
+   0.052,
+   0.503
+  ],
+  "r2_sf ~ sd_R": [
+   0.438,
+   0.0
+  ],
+  "r2_sf ~ AI": [
+   0.115,
+   0.066
+  ],
+  "bias ~ no_response": [
+   0.527,
+   0.0
+  ],
+  "bias ~ range": [
+   -0.105,
+   0.095
+  ],
+  "bias ~ kept": [
+   -0.782,
+   0.0
+  ],
+  "bias ~ clay": [
+   -0.026,
+   0.74
+  ],
+  "bias ~ sd_R": [
+   -0.248,
+   0.0
+  ],
+  "bias ~ AI": [
+   0.256,
+   0.0
+  ]
+ },
+ "weak_vs_rest": {
+  "False": {
+   "r2_curve": 0.785,
+   "r2_sf": 0.764,
+   "kept": 0.453,
+   "range": 151.222,
+   "no_response": 0.245,
+   "clay": 26.0,
+   "bias": -0.288,
+   "sd_R": 14.952,
+   "P_mean": 20.055,
+   "n": 230
+  },
+  "True": {
+   "r2_curve": 0.188,
+   "r2_sf": 0.173,
+   "kept": 0.24,
+   "range": 110.557,
+   "no_response": 0.423,
+   "clay": 26.0,
+   "bias": 1.712,
+   "sd_R": 7.351,
+   "P_mean": 14.899,
+   "n": 25
+  }
+ },
+ "by_network": {
+  "ARM": {
+   "r2_curve": 0.613,
+   "r2_sf": -0.091,
+   "kept": 0.251,
+   "range": 72.926,
+   "no_response": 0.438,
+   "clay": 23.5,
+   "bias": 2.087,
+   "n": 9,
+   "weak": 3
+  },
+  "BFG_Nw": {
+   "r2_curve": -0.167,
+   "r2_sf": -0.474,
+   "kept": 0.193,
+   "range": 103.647,
+   "no_response": 0.687,
+   "clay": 21.0,
+   "bias": 4.08,
+   "n": 1,
+   "weak": 1
+  },
+  "CALABRIA": {
+   "r2_curve": 0.794,
+   "r2_sf": 0.71,
+   "kept": 0.352,
+   "range": 128.584,
+   "no_response": 0.354,
+   "clay": 23.5,
+   "bias": 1.622,
+   "n": 3,
+   "weak": 0
+  },
+  "CW3E": {
+   "r2_curve": 0.89,
+   "r2_sf": 0.665,
+   "kept": 0.434,
+   "range": 223.141,
+   "no_response": 0.284,
+   "clay": 26.25,
+   "bias": -0.723,
+   "n": 2,
+   "weak": 0
+  },
+  "MOL-RAO": {
+   "r2_curve": 0.513,
+   "r2_sf": 0.473,
+   "kept": 0.608,
+   "range": 96.872,
+   "no_response": 0.042,
+   "clay": 6.5,
+   "bias": -2.322,
+   "n": 2,
+   "weak": 0
+  },
+  "RISMA": {
+   "r2_curve": 0.56,
+   "r2_sf": 0.54,
+   "kept": 0.341,
+   "range": 142.068,
+   "no_response": 0.363,
+   "clay": 40.5,
+   "bias": 0.98,
+   "n": 10,
+   "weak": 4
+  },
+  "SCAN": {
+   "r2_curve": 0.77,
+   "r2_sf": 0.752,
+   "kept": 0.452,
+   "range": 140.45,
+   "no_response": 0.232,
+   "clay": 26.0,
+   "bias": -0.502,
+   "n": 134,
+   "weak": 11
+  },
+  "USCRN": {
+   "r2_curve": 0.812,
+   "r2_sf": 0.772,
+   "kept": 0.452,
+   "range": 186.932,
+   "no_response": 0.239,
+   "clay": NaN,
+   "bias": 0.082,
+   "n": 85,
+   "weak": 6
+  },
+  "XMS-CAT": {
+   "r2_curve": 0.802,
+   "r2_sf": 0.797,
+   "kept": 0.499,
+   "range": 158.966,
+   "no_response": 0.347,
+   "clay": 22.0,
+   "bias": -0.127,
+   "n": 9,
+   "weak": 0
+  }
+ },
+ "no_response>0.3": {
+  "stations": 91,
+  "events": 24016,
+  "nets": {
+   "SCAN": 41,
+   "USCRN": 23,
+   "RISMA": 9,
+   "ARM": 8,
+   "XMS-CAT": 7,
+   "CALABRIA": 2,
+   "BFG_Nw": 1
+  },
+  "rest_curve": 0.798,
+  "rest_sf": 0.7382,
+  "these_curve": 0.659,
+  "these_fixed": 0.3061
+ },
+ "no_response>0.4": {
+  "stations": 38,
+  "events": 10215,
+  "nets": {
+   "SCAN": 15,
+   "USCRN": 10,
+   "ARM": 5,
+   "RISMA": 4,
+   "XMS-CAT": 2,
+   "BFG_Nw": 1,
+   "CALABRIA": 1
+  },
+  "rest_curve": 0.7974,
+  "rest_sf": 0.7402,
+  "these_curve": 0.4097,
+  "these_fixed": -0.135
+ },
+ "no_response>0.5": {
+  "stations": 12,
+  "events": 3299,
+  "nets": {
+   "SCAN": 4,
+   "USCRN": 4,
+   "ARM": 2,
+   "BFG_Nw": 1,
+   "RISMA": 1
+  },
+  "rest_curve": 0.7913,
+  "rest_sf": 0.7337,
+  "these_curve": -0.8794,
+  "these_fixed": -1.4432
+ },
+ "range<50mm": {
+  "stations": 5,
+  "nets": {
+   "ARM": 2,
+   "SCAN": 2,
+   "USCRN": 1
+  },
+  "these_curve": 0.3377,
+  "these_sf": -3.1252,
+  "rest_sf": 0.7318
+ },
+ "range<75mm": {
+  "stations": 23,
+  "nets": {
+   "SCAN": 11,
+   "USCRN": 6,
+   "ARM": 5,
+   "MOL-RAO": 1
+  },
+  "these_curve": 0.649,
+  "these_sf": -0.5218,
+  "rest_sf": 0.7496
+ },
+ "range<100mm": {
+  "stations": 46,
+  "nets": {
+   "SCAN": 24,
+   "USCRN": 12,
+   "ARM": 7,
+   "MOL-RAO": 1,
+   "RISMA": 1,
+   "XMS-CAT": 1
+  },
+  "these_curve": 0.709,
+  "these_sf": 0.2212,
+  "rest_sf": 0.7547
+ }
+}

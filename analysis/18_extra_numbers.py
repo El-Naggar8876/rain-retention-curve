@@ -1,0 +1,24 @@
+"""Step 18: extra numbers quoted in the text (curve by land cover, continent, station; descriptive statistics)."""
+import sys, json, numpy as np, pandas as pd
+def met(o, p): o, p = np.asarray(o, float), np.asarray(p, float); return dict(n=int(len(o)), r2=round(float(1 - np.sum((p - o) ** 2) / np.sum((o - o.mean()) ** 2)), 6), rmse=round(float(np.sqrt(np.mean((p - o) ** 2))), 6), bias=round(float(np.mean(p - o)), 6))
+for z in [100, 50]:
+    e = pd.read_csv(f'res{z}/events_final.csv.gz', parse_dates=['start']); c, w = 'L_me_n and loss k*ET (2)', 'L_wa_n and loss k*ET (2)'; x = {}
+    x['desc'] = dict(P_mean=round(e.P.mean(), 1), P_median=round(e.P.median(), 1), D_median=round(e.D.median(), 1), range_median=round(e.groupby('station')['range'].first().median(), 1), ET_window_mean=round(e.ET.mean(), 1), days_mean=round(e.ndays.mean(), 2),
+                     kept_total_pct=round(100 * e.Rs.sum() / e.P.sum(), 1), zero_gain_pct=round(100 * (e.Rs == 0).mean(), 1), full_gain_pct=round(100 * (e.Rs >= 0.999 * e.P).mean(), 1), share_P_ge10_pct=round(100 * (e.P >= 10).mean(), 1),
+                     events_per_station_median=int(e.groupby('station').size().median()), warm_season_pct=round(100 * e.start.dt.month.isin([4, 5, 6, 7, 8, 9, 10]).mean(), 1), lat_min=round(e.lat.min(), 1), lat_max=round(e.lat.max(), 1))
+    x['by_cover'] = {k: dict(stations=int(g.station.nunique()), events=int(len(g)), curve=met(g.Rs, g[c]), sf_curve=met(g.Rs, g[w]), fixed=met(g.Rs, g.f_fixed), kept_P10={str(a): round(100 * float(b.Rs.sum() / b.P.sum()), 1) for a, b in g[g.P >= 10].groupby('depcls', observed=True)}) for k, g in e.groupby('cover')}
+    x['continent'] = {k: dict(stations=int(e.station[i].nunique()), events=int(i.sum()), curve=met(e.Rs[i], e[c][i]), sf_curve=met(e.Rs[i], e[w][i]), fixed=met(e.Rs[i], e.f_fixed[i])) for k, i in [('North America', e.lon < -30), ('Europe', e.lon >= -30)]}
+    ps = e.groupby('station').apply(lambda g: pd.Series(dict(curve=met(g.Rs, g[c])['r2'], sf=met(g.Rs, g[w])['r2'], fixed=met(g.Rs, g.f_fixed)['r2'], rule=met(g.Rs, g.f_rule)['r2'])), include_groups=False)
+    q = lambda s: [round(float(v), 2) for v in s.quantile([.1, .25, .5, .75, .9])]
+    x['per_station'] = dict(curve_q10_25_50_75_90=q(ps.curve), sf_q=q(ps.sf), fixed_q=q(ps.fixed), share_curve_beats_fixed_pct=round(100 * float((ps.curve > ps.fixed).mean()), 1), share_sf_beats_fixed_pct=round(100 * float((ps.sf > ps.fixed).mean()), 1), share_curve_above_0_5_pct=round(100 * float((ps.curve > 0.5).mean()), 1), share_curve_below_0_pct=round(100 * float((ps.curve < 0).mean()), 1))
+    dep = e[e.P >= 10].groupby('depcls', observed=True).agg(n=('P', 'size'), P=('P', 'sum'), o=('Rs', 'sum'), cv=(c, 'sum'), sf=(w, 'sum'), f25=('R', 'sum'))
+    x['kept_by_depletion_P10'] = {str(k): dict(n=int(v.n), observed=round(100 * v.o / v.P, 1), curve=round(100 * v.cv / v.P, 1), sf_curve=round(100 * v.sf / v.P, 1), fao25=round(100 * v.f25 / v.P, 1)) for k, v in dep.iterrows()}
+    rc = e.groupby(pd.cut(e.P, [0, 5, 10, 20, 40, 80, 1000]), observed=True).agg(n=('P', 'size'), P=('P', 'sum'), o=('Rs', 'sum'), cv=(c, 'sum'), r=('f_rule', 'sum'))
+    x['kept_by_rain_class'] = {str(k): dict(n=int(v.n), observed=round(100 * v.o / v.P, 1), curve=round(100 * v.cv / v.P, 1), rule=round(100 * v.r / v.P, 1)) for k, v in rc.iterrows()}
+    # same check as step 12 but for the fitted curve: deficit one day earlier, shuffled deficit, first-half limit
+    L = json.load(open(f'res{z}/results_ladder.json')); n_, k_ = L['params_all']['measured']; cur = lambda P, E, D: (lambda C, xx: C * xx / (1 + xx ** n_) ** (1 / n_))(np.maximum(D, 1e-6), np.maximum(P - k_ * E, 0) / np.maximum(D, 1e-6))
+    ok = e.Db.notna(); rng = np.random.default_rng(5); Dsh = e.groupby('station').D.transform(lambda s: rng.permutation(s.to_numpy()))
+    h = e.sort_values(['station', 'start']).copy(); h['half'] = h.groupby('station').cumcount() / h.groupby('station').P.transform('size') >= 0.5; s1 = h[~h.half].groupby('station').S1.quantile(0.95); h2 = h[h.half].copy(); h2['D1'] = (h2.station.map(s1) - h2.S0).clip(lower=0)
+    x['checks_curve_all_station_params'] = dict(same_day=met(e.Rs[ok], cur(e.P[ok], e.ET[ok], e.D[ok])), one_day_earlier=met(e.Rs[ok], cur(e.P[ok], e.ET[ok], e.Db[ok])), shuffled=met(e.Rs, cur(e.P, e.ET, Dsh)), no_deficit_info_fixed=met(e.Rs, e.f_fixed),
+                                                second_half_own_limit=met(h2.Rs, cur(h2.P, h2.ET, h2.D)), second_half_first_half_limit=met(h2.Rs, cur(h2.P, h2.ET, h2.D1)), corr_deficits=round(float(np.corrcoef(e.D, e.Dm)[0, 1]), 2), corr_deficits_within_station_median=round(float(e.groupby('station').apply(lambda g: np.corrcoef(g.D, g.Dm)[0, 1], include_groups=False).median()), 2))
+    json.dump(x, open(f'res{z}/results_extra.json', 'w'), indent=1); print(z, json.dumps(x)[:6000])
