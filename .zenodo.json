@@ -1,0 +1,12 @@
+{
+  "title": "Rain retention in the root zone: event tables and code",
+  "upload_type": "dataset",
+  "description": "<p>Event tables, station tables, result files and Python code for the manuscript \"A state-dependent retention curve for rainfall stored in the root zone, tested across open soil moisture networks\" (A.G. El-Naggar).</p><p>The event tables hold 72,254 rain events at 255 stations (0-100 cm) and 97,700 events at 333 stations (0-50 cm) of the U.S. Climate Reference Network and the International Soil Moisture Network, with event rainfall, reference evapotranspiration, storage before and after the event, storage deficit, and the predictions of the retention curve and of the benchmarks for stations left out of fitting. Tables for two irrigated sites (pivot-irrigated plots in New Zealand; weighing lysimeters at Bushland, Texas) are included. The original station observations are not redistributed; they are available from the providers named in the README.</p>",
+  "creators": [
+    {"name": "El-Naggar, Ahmed G.", "affiliation": "IHE Delft Institute for Water Education"}
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": ["effective rainfall", "soil moisture", "root zone", "retention curve", "irrigation", "curve number"],
+  "version": "1.0.0"
+}
