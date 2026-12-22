@@ -4,6 +4,8 @@ Code and derived data for the manuscript
 
 > El-Naggar, A.G. A state-dependent retention curve for rainfall stored in the root zone, tested across open soil moisture networks. Manuscript submitted for publication.
 
+Archived at Zenodo: https://doi.org/10.5281/zenodo.25521723 (this DOI covers all versions).
+
 The study measures how much of each rain event is retained in the root zone (0–100 cm and 0–50 cm) at stations of the U.S. Climate Reference Network (USCRN) and the International Soil Moisture Network (ISMN), fits a two-parameter retention curve scaled by the storage deficit before the rain, compares it with effective rainfall formulas and machine-learning benchmarks, and applies it without refitting to two irrigated sites.
 
 ## Retention curve

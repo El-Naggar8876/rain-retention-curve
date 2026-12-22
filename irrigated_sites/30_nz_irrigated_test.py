@@ -6,6 +6,8 @@ import sys, json, os, numpy as np, pandas as pd
 src, lad, out = sys.argv[1:4]; os.makedirs(out, exist_ok=True)
 n_, k_ = json.load(open(lad))['params_all']['measured']; LAT = -40.38
 c = pd.read_csv(f'{src}/soilwater_capacitance_daily.csv', parse_dates=['date']); c = c[c.qc_flag.isna()]
+# Plot 4 of the 2018 bean crop is in soil zone 1 for the whole season (confirmed by the author); the archived file lists it under zone 2 from 11 March 2018.
+c.loc[(c.trial_id == 'BEAN18') & (c.plot_id == 4), 'zone'] = 1
 cl = pd.read_csv(f'{src}/nz_clima_sheets_raw.csv', parse_dates=['Date']); tr = pd.read_csv(f'{src}/trials.csv', parse_dates=['sowing_date']).set_index('trial_id')
 cl['date'] = cl.apply(lambda r: tr.sowing_date[r.trial_id] + pd.Timedelta(days=int(r.DAP) - 1), axis=1)      # workbook dates carry year typos; day after planting is reliable
 cl = cl.rename(columns={'Rain': 'rain', 'Min T': 'tmin', 'Max T': 'tmax'})[['trial_id', 'date', 'rain', 'tmin', 'tmax']]

@@ -6,8 +6,9 @@ authors:
   - family-names: "El-Naggar"
     given-names: "Ahmed G."
     affiliation: "IHE Delft Institute for Water Education, Delft, the Netherlands"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-22"
+doi: 10.5281/zenodo.25521723
 license: MIT
 repository-code: "https://github.com/El-Naggar8876/rain-retention-curve"
 keywords:

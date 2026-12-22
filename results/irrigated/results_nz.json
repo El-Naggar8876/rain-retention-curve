@@ -8,37 +8,37 @@
  "all": {
   "n": 179,
   "plots": 22,
-  "r2": 0.677,
-  "rmse": 7.46,
+  "r2": 0.679,
+  "rmse": 7.44,
   "bias": -0.71,
-  "kept_obs_pct": 37.1,
-  "kept_pred_pct": 34.2
+  "kept_obs_pct": 37.0,
+  "kept_pred_pct": 34.1
  },
  "all_fixed_share": {
   "n": 179,
   "plots": 22,
-  "r2": 0.516,
-  "rmse": 9.14,
-  "bias": -2.43,
-  "kept_obs_pct": 37.1,
+  "r2": 0.517,
+  "rmse": 9.12,
+  "bias": -2.42,
+  "kept_obs_pct": 37.0,
   "kept_pred_pct": 27.1
  },
  "by_kind": {
   "irrigation only": {
    "n": 16,
    "plots": 9,
-   "r2": 0.168,
-   "rmse": 7.71,
-   "bias": 2.41,
+   "r2": 0.21,
+   "rmse": 7.51,
+   "bias": 2.28,
    "kept_obs_pct": 33.4,
-   "kept_pred_pct": 45.6
+   "kept_pred_pct": 45.0
   },
   "rain and irrigation": {
    "n": 22,
    "plots": 11,
-   "r2": 0.601,
-   "rmse": 9.78,
-   "bias": -0.63,
+   "r2": 0.6,
+   "rmse": 9.79,
+   "bias": -0.64,
    "kept_obs_pct": 41.7,
    "kept_pred_pct": 40.1
   },
@@ -46,10 +46,10 @@
    "n": 141,
    "plots": 22,
    "r2": 0.701,
-   "rmse": 7.0,
-   "bias": -1.07,
-   "kept_obs_pct": 36.2,
-   "kept_pred_pct": 31.5
+   "rmse": 6.99,
+   "bias": -1.06,
+   "kept_obs_pct": 36.1,
+   "kept_pred_pct": 31.4
   }
  },
  "by_trial": {
@@ -65,11 +65,11 @@
   "BEAN18": {
    "n": 24,
    "plots": 4,
-   "r2": 0.624,
-   "rmse": 8.73,
-   "bias": -2.85,
-   "kept_obs_pct": 62.2,
-   "kept_pred_pct": 48.5
+   "r2": 0.632,
+   "rmse": 8.6,
+   "bias": -2.89,
+   "kept_obs_pct": 61.7,
+   "kept_pred_pct": 47.8
   },
   "PEA16": {
    "n": 46,
@@ -93,11 +93,11 @@
  "with_irrigation": {
   "n": 38,
   "plots": 12,
-  "r2": 0.581,
-  "rmse": 8.97,
-  "bias": 0.65,
+  "r2": 0.587,
+  "rmse": 8.9,
+  "bias": 0.59,
   "kept_obs_pct": 39.5,
-  "kept_pred_pct": 41.6
+  "kept_pred_pct": 41.4
  },
  "with_irrigation_fixed": {
   "n": 38,
@@ -109,48 +109,48 @@
   "kept_pred_pct": 27.1
  },
  "wet_half": {
-  "n": 77,
+  "n": 79,
   "plots": 21,
-  "r2": 0.789,
-  "rmse": 5.25,
-  "bias": 0.06,
-  "kept_obs_pct": 27.8,
-  "kept_pred_pct": 28.0
+  "r2": 0.779,
+  "rmse": 5.32,
+  "bias": 0.21,
+  "kept_obs_pct": 27.5,
+  "kept_pred_pct": 28.3
  },
  "dry_half": {
-  "n": 102,
+  "n": 100,
   "plots": 22,
-  "r2": 0.617,
-  "rmse": 8.77,
-  "bias": -1.29,
-  "kept_obs_pct": 45.3,
-  "kept_pred_pct": 39.6
+  "r2": 0.621,
+  "rmse": 8.76,
+  "bias": -1.44,
+  "kept_obs_pct": 45.7,
+  "kept_pred_pct": 39.4
  },
  "P10_wet_half": {
-  "n": 49,
-  "plots": 19,
-  "r2": 0.725,
-  "rmse": 6.57,
-  "bias": 0.12,
-  "kept_obs_pct": 29.7,
-  "kept_pred_pct": 30.0
+  "n": 50,
+  "plots": 20,
+  "r2": 0.714,
+  "rmse": 6.68,
+  "bias": 0.33,
+  "kept_obs_pct": 29.4,
+  "kept_pred_pct": 30.2
  },
  "P10_dry_half": {
-  "n": 60,
+  "n": 59,
   "plots": 22,
-  "r2": 0.406,
-  "rmse": 11.41,
-  "bias": -2.07,
-  "kept_obs_pct": 48.2,
-  "kept_pred_pct": 42.5
+  "r2": 0.405,
+  "rmse": 11.38,
+  "bias": -2.31,
+  "kept_obs_pct": 48.6,
+  "kept_pred_pct": 42.2
  },
  "rain_only_fixed": {
   "n": 141,
   "plots": 22,
-  "r2": 0.556,
-  "rmse": 8.53,
-  "bias": -2.06,
-  "kept_obs_pct": 36.2,
+  "r2": 0.558,
+  "rmse": 8.5,
+  "bias": -2.04,
+  "kept_obs_pct": 36.1,
   "kept_pred_pct": 27.1
  },
  "irrigation_only_fixed": {
@@ -165,62 +165,62 @@
  "loss_only_all": {
   "n": 179,
   "plots": 22,
-  "r2": -0.446,
-  "rmse": 15.8,
-  "bias": 5.86,
-  "kept_obs_pct": 37.1,
+  "r2": -0.448,
+  "rmse": 15.79,
+  "bias": 5.87,
+  "kept_obs_pct": 37.0,
   "kept_pred_pct": 61.0
  },
  "loss_only_rain": {
   "n": 141,
   "plots": 22,
-  "r2": -0.607,
+  "r2": -0.612,
   "rmse": 16.23,
-  "bias": 4.99,
-  "kept_obs_pct": 36.2,
+  "bias": 5.01,
+  "kept_obs_pct": 36.1,
   "kept_pred_pct": 58.2
  },
  "loss_only_with_irrigation": {
   "n": 38,
   "plots": 12,
-  "r2": -0.031,
-  "rmse": 14.07,
-  "bias": 9.07,
+  "r2": -0.029,
+  "rmse": 14.06,
+  "bias": 9.06,
   "kept_obs_pct": 39.5,
   "kept_pred_pct": 68.8
  },
  "loss_only_irrigation_only": {
   "n": 16,
   "plots": 9,
-  "r2": -0.29,
-  "rmse": 9.6,
-  "bias": 5.68,
+  "r2": -0.278,
+  "rmse": 9.56,
+  "bias": 5.66,
   "kept_obs_pct": 33.4,
-  "kept_pred_pct": 62.3
+  "kept_pred_pct": 62.2
  },
  "rain_only_2017_18": {
   "n": 47,
   "plots": 10,
-  "r2": 0.737,
-  "rmse": 6.03,
-  "bias": -1.67,
-  "kept_obs_pct": 42.9,
-  "kept_pred_pct": 34.8
+  "r2": 0.736,
+  "rmse": 6.01,
+  "bias": -1.65,
+  "kept_obs_pct": 42.6,
+  "kept_pred_pct": 34.6
  },
- "wet_spells": 40,
+ "wet_spells": 41,
  "wet_spells_rain_only": 26,
  "per_spell": {
-  "n": 40,
-  "plots": 7,
-  "r2": 0.724,
-  "rmse": 7.21,
-  "bias": -1.1,
-  "kept_obs_pct": 40.8,
-  "kept_pred_pct": 36.7
+  "n": 41,
+  "plots": 8,
+  "r2": 0.716,
+  "rmse": 7.28,
+  "bias": -0.83,
+  "kept_obs_pct": 40.0,
+  "kept_pred_pct": 36.9
  },
- "plot_records": 23,
+ "plot_records": 22,
  "records_deepest_30cm": 6,
- "records_with_irrigation": 13,
- "irrigation_dates": 14,
+ "records_with_irrigation": 12,
+ "irrigation_dates": 15,
  "irrigations_2016_17_placed": 6
 }
