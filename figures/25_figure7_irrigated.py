@@ -1,6 +1,7 @@
 """Step 25: Figure 7, irrigated sites (New Zealand pivot plots and Bushland weighing lysimeters). Curve not refitted."""
 import sys, json, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import os; os.makedirs('out', exist_ok=True)
 sys.path.insert(0, 'style'); from fig_helpers import new_figure, panel_labels, save_for_journal, OKABE_ITO as C
 plt.style.use('style/ahmed_pub.mplstyle')
 nz = pd.read_csv('../results/irrigated/nz_events.csv'); bu = pd.read_csv('../results/irrigated/bushland_events.csv'); B = json.load(open('../results/irrigated/results_bushland.json'))

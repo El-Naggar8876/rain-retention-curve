@@ -1,6 +1,7 @@
 """Step 16a: Figures 1-3 (stations, definitions, retention curve)."""
 import sys, json, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import os; os.makedirs('out', exist_ok=True)
 sys.path.insert(0, 'style'); from fig_helpers import new_figure, panel_labels, save_for_journal, OKABE_ITO as C
 plt.style.use('style/ahmed_pub.mplstyle')
 p100 = pd.read_csv('../results/0-100cm/per_station.csv'); p50 = pd.read_csv('../results/0-50cm/per_station.csv'); p50['deep'] = p50.station.isin(p100.station)

@@ -16,7 +16,10 @@ ie = pd.read_csv(f'{src}/irrigation_events.csv', parse_dates=['date']); pri = {'
 ie['pri'] = ie.source.map(pri).fillna(2); ie = ie[ie.trial_id.isin(['PEA17', 'BEAN18'])]
 best = ie.groupby(['trial_id', 'zone', 'treatment']).pri.transform('min'); ie = ie[ie.pri == best]          # one source per trial, zone and treatment (field diary first)
 sw = pd.read_csv(f'{src}/nz_swb_sheets_rain_irrigation_pea16_bean17.csv', parse_dates=['Date']); sw['Irrigation'] = pd.to_numeric(sw.Irrigation, errors='coerce').fillna(0)
-sw = sw[sw.sheet.isin(['SWB(Z1)', 'SWB(Z2)']) & (sw.Irrigation > 0)].copy(); sw['zone'] = sw.sheet.str[5].astype(int); sw['doy'] = pd.to_datetime(sw.Date, errors='coerce').dt.dayofyear
+# rows of a sheet are consecutive days after sowing; only the first cell of the Date column holds a full date (corrected 22 Dec 2026: the two
+# irrigations of 10 mm of the 2017 bean crop in zone 2 were lost before, because their Date cells are day-of-month numbers)
+sw['dap'] = sw.groupby(['trial_id', 'sheet']).cumcount() + 1; sw = sw[sw.sheet.isin(['SWB(Z1)', 'SWB(Z2)']) & (sw.Irrigation > 0)].copy(); sw['zone'] = sw.sheet.str[5].astype(int)
+sw['date'] = [tr.sowing_date[t] + pd.Timedelta(days=int(d) - 1) for t, d in zip(sw.trial_id, sw.dap)]; placed = 0
 # Treatment of the six sensor plots (release plot_id 1-6). The release labels plots 1, 3, 4, 6 'swb' and 2, 5 'sss'.
 # The wetting dates of the sensors match the field diary only the other way round (plots 2 and 5 follow the SWB schedule,
 # plots 1, 3, 4, 6 the sensor-based schedule). MODE 'as_labelled' or 'by_wetting_dates' (to be confirmed by Ahmed).
@@ -36,8 +39,7 @@ for (t, z, p), g in c.groupby(['trial_id', 'zone', 'plot_id']):
     else:
         q = sw[(sw.trial_id == t) & (sw.zone == z)]
         for _, r in q.iterrows():
-            hit = m.index[m.index.dayofyear == r.doy]
-            if len(hit): m.loc[hit[0], 'irr'] += r.Irrigation
+            assert r.date in m.index, (t, r.date); m.loc[r.date, 'irr'] += r.Irrigation; placed += 1
     m['W'] = m.rain.fillna(0) + m.irr; Sul = m.S.quantile(0.95); Smin = m.S.quantile(0.02); W = m.W.to_numpy(); Sv = m.S.to_numpy(); E = m.et0.to_numpy(); n = len(m); i = 0
     while i < n:
         if W[i] < 1: i += 1; continue
@@ -49,7 +51,7 @@ for (t, z, p), g in c.groupby(['trial_id', 'zone', 'plot_id']):
         pre, post = a - 1, b_ + 2; i = b_ + 1
         if pre < 0 or post >= n or not np.isfinite([Sv[pre], Sv[post]]).all(): continue
         P = W[a:post + 1].sum(); irr = m.irr.to_numpy()[a:post + 1].sum(); D = max(Sul - Sv[pre], 0); R = min(max(Sv[post] - Sv[pre], 0), P)
-        ev.append(dict(trial=t, zone=z, plot=p, n_depths=len(keep), start=m.index[a], days=b_ - a + 1, P=P, rain=P - irr, irr=irr, ET=E[a:post + 1].sum(), S0=Sv[pre], S1=Sv[post], D=D, dep=D / max(Sul - Smin, 1e-6), R=R, pred=curve(P, E[a:post + 1].sum(), D)))
+        ev.append(dict(trial=t, zone=z, plot=p, n_depths=len(keep), deepest=int(max(keep)), start=m.index[a], days=b_ - a + 1, P=P, rain=P - irr, irr=irr, ET=E[a:post + 1].sum(), S0=Sv[pre], S1=Sv[post], D=D, dep=D / max(Sul - Smin, 1e-6), R=R, pred=curve(P, E[a:post + 1].sum(), D), loss_only=max(P - k_ * E[a:post + 1].sum(), 0.0)))
 e = pd.DataFrame(ev); e['kind'] = np.where(e.irr <= 0, 'rain only', np.where(e.rain < 1, 'irrigation only', 'rain and irrigation')); e.to_csv(f'{out}/nz_events_{MODE}.csv', index=False)
 def met(g, col='pred'):
     o, p = g.R.to_numpy(), g[col].to_numpy(); return dict(n=int(len(g)), plots=int(g.groupby(['trial', 'plot']).ngroups), r2=round(float(1 - ((p - o) ** 2).sum() / ((o - o.mean()) ** 2).sum()), 3), rmse=round(float(np.sqrt(((p - o) ** 2).mean())), 2), bias=round(float((p - o).mean()), 2), kept_obs_pct=round(float(100 * o.sum() / g.P.sum()), 1), kept_pred_pct=round(float(100 * p.sum() / g.P.sum()), 1))
@@ -57,6 +59,11 @@ e['fixed50'] = 0.342 * e.P     # fixed share fitted on the open networks, 0-50 c
 F5 = json.load(open(os.path.join(os.path.dirname(lad), 'results_final.json'))); a50 = np.mean([q['share'] for q in F5['params_per_fold']]); e['fixed50'] = a50 * e.P
 res = dict(plot_treatment_mode=MODE, params_from_open_networks_0_50cm=dict(n=n_, k=k_, fixed_share=round(float(a50), 3)), all=met(e), all_fixed_share=met(e, 'fixed50'), by_kind={k: met(g) for k, g in e.groupby('kind')}, by_trial={k: met(g) for k, g in e.groupby('trial')},
            with_irrigation=met(e[e.irr > 0]), with_irrigation_fixed=met(e[e.irr > 0], 'fixed50'), wet_half=met(e[e.dep < 0.5]), dry_half=met(e[e.dep >= 0.5]), P10_wet_half=met(e[(e.P >= 10) & (e.dep < 0.5)]), P10_dry_half=met(e[(e.P >= 10) & (e.dep >= 0.5)]))
+sp = e.groupby(['trial', 'start']).agg(R=('R', 'mean'), pred=('pred', 'mean'), P=('P', 'mean'), irr=('irr', 'max'), plot=('plot', 'first')).reset_index()
+rec = e.groupby(['trial', 'zone', 'plot']).agg(deepest=('deepest', 'first'), n_depths=('n_depths', 'first'), irrigated=('irr', lambda s: (s > 0).any()))
+res.update(rain_only_fixed=met(e[e.kind == 'rain only'], 'fixed50'), irrigation_only_fixed=met(e[e.kind == 'irrigation only'], 'fixed50'), loss_only_all=met(e, 'loss_only'), loss_only_rain=met(e[e.kind == 'rain only'], 'loss_only'),
+           loss_only_with_irrigation=met(e[e.irr > 0], 'loss_only'), loss_only_irrigation_only=met(e[e.kind == 'irrigation only'], 'loss_only'), rain_only_2017_18=met(e[(e.kind == 'rain only') & e.trial.isin(['PEA17', 'BEAN18'])]), wet_spells=int(len(sp)), wet_spells_rain_only=int((sp.irr <= 0).sum()), per_spell=met(sp),
+           plot_records=int(len(rec)), records_deepest_30cm=int((rec.deepest <= 30).sum()), records_with_irrigation=int(rec.irrigated.sum()), irrigation_dates=int(e[e.irr > 0].groupby(['trial', 'start']).ngroups), irrigations_2016_17_placed=int(placed))
 json.dump(res, open(f'{out}/results_nz_{MODE}.json', 'w'), indent=1)
 for k, v in res.items(): print(k, json.dumps(v))
 print(e.groupby(['trial', 'plot']).agg(n=('P', 'size'), irr_ev=('irr', lambda s: (s > 0).sum()), depths=('n_depths', 'first')).T.to_string())

@@ -55,6 +55,8 @@ Main columns of the event tables (all depths in mm):
 | `fold` | Station fold of the cross-validation (0 to 4) |
 | `f_*`, `L_me_*`, `L_wa_*`, `lstm_*` | Predictions for stations left out of fitting: benchmarks, forms of the curve with measured deficit (`L_me_`) and with simulated deficit (`L_wa_`), LSTM |
 
+The two tables in `results/irrigated/` use the same quantities with site-specific names: water input (`P` in the New Zealand table, `W` in the Bushland table) is rainfall plus irrigation, `R` is the storage gain, `pred` or `curve100` the retention curve without refitting, `fixed` the fixed share, and `loss_only` a rule without the deficit (water input minus *k* times reference evapotranspiration). `kind` separates events with rain only, irrigation only, and both. `results_nz_plot_labels_as_archived.json` gives the New Zealand scores when the archived treatment labels of the plots are used instead of the assignment by wetting dates.
+
 Other columns are intermediate values of earlier steps; their definitions are in the scripts.
 
 ## Running the code

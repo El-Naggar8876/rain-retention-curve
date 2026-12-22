@@ -1,6 +1,7 @@
 """Step 16b: Figures 5 (networks) and 6 (monthly formulas)."""
 import sys, json, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import os; os.makedirs('out', exist_ok=True)
 sys.path.insert(0, 'style'); from fig_helpers import new_figure, panel_labels, save_for_journal, OKABE_ITO as C
 plt.style.use('style/ahmed_pub.mplstyle')
 fig, axs = new_figure('elsevier', 'double', height_mm=92, ncols=2, gridspec_kw=dict(wspace=0.46))
